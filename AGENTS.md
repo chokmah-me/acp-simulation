@@ -1,27 +1,26 @@
 # AGENTS.md — acp-simulation
 
-## What this is
-ACP Simulation - Asymmetric Cognitive Projection framework for cybersecurity defense validation
+Asymmetric Cognitive Projection sim: optimistic ACP vs pessimistic defense against IBLT attackers on enterprise topologies. Default branch is `master`.
 
-Full agent guidance for this repo lives in `CLAUDE.md`; this file is the cross-tool summary. Read `CLAUDE.md` before substantive work.
+## Commands
 
-## Layout (top level)
-- `CHANGELOG.md`
-- `CLAUDE.md`
-- `CONTEXT.md`
-- `LICENSE`
-- `PLAYBOOK_README.md`
-- `PUSH_FROM_WINDOWS.ps1`
-- `README.md`
-- `SESSION_SUMMARY_2025-12-24.md`
-- `acp_parallel_power_analysis.py`
-- `archive`
+```powershell
+pip install -r requirements.txt
+pip install -e .
+pytest tests/ -v
+```
+
+Conference-scale runs go through `acp_simulation.simulation.enhanced_runner.run_enhanced_experiment` (see README). Do not invent a second CLI.
 
 ## Work rules
-- Work from the README first; it is the canonical description of purpose, layout, and any build or verify commands.
-- Do not change verdicts, locked data tables, or published artifacts without the user's explicit word.
-- Keep changes small and receipt-backed: name the commit or artifact a claim rests on.
 
-## Canonical docs
-- `README.md` — purpose, usage, and status.
-- `LICENSE` — terms of use.
+- Research question is whether optimistic models trained against realistic variance outperform pessimistic models even in worst-case scenarios. Keep that the claim under test.
+- Variance-reduction knobs (CRN, warmup, multi-trial) are part of the method. Do not drop them in a “quick” paper number.
+- Full guidance beyond this index is in `CLAUDE.md`. Commands stay here.
+
+## Pointers
+
+- `README.md` — topologies and experiment API
+- `CLAUDE.md` — architecture
+- `tests/` — pytest
+- `requirements.txt`
